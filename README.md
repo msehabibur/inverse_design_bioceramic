@@ -6,6 +6,26 @@ atom, and a genetic algorithm uses them to search oxide formulas for enamel, den
 Ti-6Al-4V implant targets. The workflow also runs in the browser at
 https://material-hub.github.io/bioceramics.
 
+<p align="center">
+  <a href="docs/parts/a_data.gif"><b>a Data</b></a> &nbsp;|&nbsp;
+  <a href="docs/parts/b_model.gif"><b>b Model</b></a> &nbsp;|&nbsp;
+  <a href="docs/parts/c_search.gif"><b>c Search</b></a> &nbsp;|&nbsp;
+  <a href="docs/parts/d_candidates.gif"><b>d Candidates</b></a> &nbsp;|&nbsp;
+  <a href="docs/parts/e_dentin_floor.gif"><b>e Dentin floor</b></a> &nbsp;|&nbsp;
+  <a href="docs/parts/f_mixtures.gif"><b>f Mixtures</b></a>
+</p>
+
+<p align="center"><img src="docs/animation.gif" width="100%" alt="Six panels: training data, held-out modulus, genetic-algorithm search, candidates with intervals, lowest dentin formulas, soluble volume of the dentin mixtures"></p>
+
+(a) The 1,721 oxygen-bearing Materials Project compounds, the 531 of the dentin pool and the
+three targets. (b) Out-of-fold modulus with chemical-system folds and predicted density and
+volume per atom: mean absolute error 38.5 GPa, and 49.7 GPa for the dentin model. (c) Running
+best objective of five enamel seeds, with the last improvement at generation 12. (d) Predicted
+modulus and 90% interval of the 15 candidates of each target. (e) The 50 lowest of the 17,798
+reachable dentin formulas; the lowest is 39.6 GPa, and only the first two intervals include
+20 GPa. (f) Potentially soluble volume fraction of the competing-phase mixture of each dentin
+candidate, median 0.80.
+
 ## Main numbers
 
 - Modulus error under cross-validation grouped by chemical system, with the structural inputs
