@@ -33,3 +33,7 @@ mainNotes.bib
 
 # MLFF smoke test of the original run (06_mlff_stability/ holds the force-field results)
 smoke_mlff.sh
+
+# local environments and test caches
+.venv/
+.pytest_cache/

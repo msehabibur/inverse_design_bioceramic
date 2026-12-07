@@ -111,30 +111,35 @@ class ImplantDesign(Problem):
         out["F"] = fit.reshape(-1, 1)
 
 
-seen = {}
-for sd in SEEDS:
-    print(f"Running GA (pymoo) for Ti-6Al-4V interface target, seed {sd} ...")
-    res = minimize(ImplantDesign(),
-                   GA(pop_size=60, eliminate_duplicates=True),
-                   ("n_gen", 25), seed=sd, save_history=True, verbose=False)
-    for algo in res.history:
-        comps = [decode(r) for r in algo.pop.get("X")]
-        fit, E, H, rho = score_batch(comps)
-        for c, f, e, h, r in zip(comps, fit, E, H, rho):
-            key = dedup_key(c)
-            if key not in seen or f < seen[key][0]:
-                seen[key] = (f, c, e, h, r)
+def main():
+    seen = {}
+    for sd in SEEDS:
+        print(f"Running GA (pymoo) for Ti-6Al-4V interface target, seed {sd} ...")
+        res = minimize(ImplantDesign(),
+                       GA(pop_size=60, eliminate_duplicates=True),
+                       ("n_gen", 25), seed=sd, save_history=True, verbose=False)
+        for algo in res.history:
+            comps = [decode(r) for r in algo.pop.get("X")]
+            fit, E, H, rho = score_batch(comps)
+            for c, f, e, h, r in zip(comps, fit, E, H, rho):
+                key = dedup_key(c)
+                if key not in seen or f < seen[key][0]:
+                    seen[key] = (f, c, e, h, r)
 
-rows = sorted(seen.values(), key=lambda t: t[0])[:15]
-out = pd.DataFrame({
-    "composition":       [readable(c) for _, c, _, _, _ in rows],
-    "pred_modulus_GPa":  [round(e, 1) for _, _, e, _, _ in rows],
-    "pred_hardness_GPa": [round(h, 2) for _, _, _, h, _ in rows],
-    "pred_density_gcc":  [round(r, 2) for _, _, _, _, r in rows],
-    "fitness":           [round(f, 4) for f, _, _, _, _ in rows],
-})
-out.to_csv(os.path.join(DATA, "designed_implant_compositions.csv"), index=False)
-print(f"\nGA-designed implant-interface compositions "
-      f"(E={TARGET_E:.0f} GPa, H={TARGET_H:.1f} GPa, rho={TARGET_RHO:.1f} g/cm^3):")
-print(out.to_string(index=False))
-print("\nSaved -> designed_implant_compositions.csv")
+    rows = sorted(seen.values(), key=lambda t: t[0])[:15]
+    out = pd.DataFrame({
+        "composition":       [readable(c) for _, c, _, _, _ in rows],
+        "pred_modulus_GPa":  [round(e, 1) for _, _, e, _, _ in rows],
+        "pred_hardness_GPa": [round(h, 2) for _, _, _, h, _ in rows],
+        "pred_density_gcc":  [round(r, 2) for _, _, _, _, r in rows],
+        "fitness":           [round(f, 4) for f, _, _, _, _ in rows],
+    })
+    out.to_csv(os.path.join(DATA, "designed_implant_compositions.csv"), index=False)
+    print(f"\nGA-designed implant-interface compositions "
+          f"(E={TARGET_E:.0f} GPa, H={TARGET_H:.1f} GPa, rho={TARGET_RHO:.1f} g/cm^3):")
+    print(out.to_string(index=False))
+    print("\nSaved -> designed_implant_compositions.csv")
+
+
+if __name__ == "__main__":
+    main()

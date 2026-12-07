@@ -1,6 +1,6 @@
 # Inverse design of bioceramics by machine learning
 
-Code and data for the paper. Gradient-boosting and random-forest models trained on 1,721
+Code and data for the article. Gradient-boosting and random-forest models trained on 1,721
 oxygen-bearing Materials Project compounds predict Young's modulus, hardness and volume per
 atom, and a genetic algorithm uses them to search oxide formulas for enamel, dentin and
 Ti-6Al-4V implant targets. The workflow also runs in the browser at
@@ -57,6 +57,17 @@ Scripts find the repository root through `02_scripts/paths.py`. Scripts that que
 Materials Project read an API key from `01_data/mp_key.txt`, which you add yourself.
 `MANIFEST.md` names the script and data file behind every table and figure.
 
+## Tests
+
+```bash
+pip install -r 05_config_envs/requirements-dev.txt
+pytest
+```
+
+The tests check the training tables, the formula decoder, that the released models
+reproduce the candidate tables, and the numbers above. GitHub Actions runs them on every
+push.
+
 ## Force-field checkpoints
 
 CHGNet v0.3.0, MACE-MP medium MPA-0, MatterSim v1.0.0-5M, SevenNet
@@ -68,4 +79,4 @@ published under that name is a later retraining.
 
 ## License
 
-MIT. If you use the code or data, please cite the paper (see `CITATION.cff`).
+MIT. If you use the code or data, please cite the article (see `CITATION.cff`).

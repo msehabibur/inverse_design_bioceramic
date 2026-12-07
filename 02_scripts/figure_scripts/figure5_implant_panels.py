@@ -1,5 +1,5 @@
 """
-Figure 5 of the paper: 6-panel summary of the IMPLANT-INTERFACE showcase
+Figure 5 of the first manuscript: 6-panel summary of the IMPLANT-INTERFACE showcase
 arranged as 2 rows x 3 columns.  Targets the mechanical fingerprint of the
 Ti-6Al-4V dental implant alloy (E=110 GPa, H=3.5 GPa, rho=4.4 g/cm^3).
 

@@ -20,7 +20,7 @@ from matplotlib.patches import Patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import paperstyle as ps
+import figstyle as ps
 from paths import DATA, MANUSCRIPT, ROOT
 
 ps.use()

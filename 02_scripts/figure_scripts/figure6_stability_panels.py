@@ -1,5 +1,5 @@
 """
-Figure 6 of the paper: MP convex-hull stability check across all three GA
+Figure 6 of the first manuscript: MP convex-hull stability check across all three GA
 showcases (enamel, dentin, implant interface).
 
 The figure has 2 rows x 3 columns matching the visual rhythm of figures 3-5:

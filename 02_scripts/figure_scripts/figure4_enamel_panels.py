@@ -1,5 +1,5 @@
 """
-Figure 2 of the new minimal paper: 6-panel summary of the ENAMEL showcase
+Figure 2 of the first manuscript: 6-panel summary of the ENAMEL showcase
 arranged as 2 rows x 3 columns (parallel to figure3_dentin_panels.py).
 
   Row 1 (forward model):

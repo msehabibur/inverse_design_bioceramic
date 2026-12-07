@@ -1,5 +1,5 @@
 """
-Figure 3 of the new minimal paper:  6-panel summary of the dentin showcase
+Figure 3 of the first manuscript:  6-panel summary of the dentin showcase
 arranged as 2 rows x 3 columns.
 
   Row 1 (forward model):

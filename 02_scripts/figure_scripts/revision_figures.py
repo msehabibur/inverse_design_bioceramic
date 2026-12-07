@@ -17,7 +17,7 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import paperstyle as ps
+import figstyle as ps
 from paths import DATA, MANUSCRIPT
 
 ps.use()

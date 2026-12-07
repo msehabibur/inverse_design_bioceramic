@@ -1,6 +1,6 @@
 # Manifest
 
-The script and data file behind every table and figure of the paper (tag `v2.2-revision`).
+The script and data file behind every table and figure of the article (tag `v2.2-revision`).
 Paths are relative to the repository root. Use the environment in
 `05_config_envs/requirements.txt` (scikit-learn 1.6.1). The validation reads its grouped
 folds from `01_data/fold_assignment.csv`, so it gives the same folds under any NumPy version.

@@ -1,7 +1,7 @@
 """The full weight sweep including the published weighting, and the Pareto fronts.
 
 Two gaps the second audit found: Table S15 showed five of the twenty-one swept
-weights and omitted the 0.588 the paper actually used, and the NSGA-II front is
+weights and omitted the 0.588 the published search used, and the NSGA-II front is
 described as the primary result of the search without being displayed anywhere.
 
 The sweep needs no model call: the enumeration already carries a predicted
@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "figure_scripts"))
 from paths import DATA, ROOT
-import paperstyle as ps
+import figstyle as ps
 
 TARGET = {"enamel": (85.0, 3.0), "dentin": (20.0, 2.1), "implant": (110.0, 4.4)}
 POOL = {"enamel": "enamel", "implant": "enamel", "dentin": "dentin"}
