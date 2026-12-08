@@ -1,6 +1,5 @@
 """Revision analysis R2 - what the decomposition mixtures are actually like.
 
-Answers reviewer 1 points 5 and 6 and reviewer 3 point 6:
 
   * mixture modulus. Every candidate is predicted to decompose into 2-5 known
     phases. We take the consensus decomposition of Table S9 and bracket the

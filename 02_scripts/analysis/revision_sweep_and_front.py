@@ -80,7 +80,7 @@ print("wrote 01_data/revision_pareto_exact.csv  (%s)"
 
 # ---------------------------------------------------------------- Pareto front
 ps.use()
-OUT = os.path.join(ROOT, "04_manuscript", "revision_figures")
+OUT = os.path.join(ROOT, "04_outputs", "revision_figures")
 os.makedirs(OUT, exist_ok=True)
 fig = plt.figure(figsize=(20.5, 8.2), constrained_layout=True)
 gs = fig.add_gridspec(1, 2)

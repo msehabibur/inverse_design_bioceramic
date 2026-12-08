@@ -1,6 +1,5 @@
 """Revision analysis R1 - validation of the chained surrogate.
 
-Answers reviewer 1 point 2 and reviewer 3 points 1 and 2:
 
   * the released model chain of each pool (chain.py: estimator class and settings
     read from 01_data/model_*.joblib), refitted inside every fold on the rows
@@ -202,7 +201,7 @@ for sc in ("enamel", "dentin", "implant"):
           flush=True)
 
 # ------------------------------------------------------------------ novelty
-# Reviewer 1 point 6: overlap with training data by reduced formula and chemsys.
+# overlap with training data by reduced formula and chemsys.
 nov = []
 for _, r in cand.iterrows():
     pool = "dentin" if r["showcase"] == "dentin" else "enamel_implant"

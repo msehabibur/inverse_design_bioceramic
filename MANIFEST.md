@@ -1,6 +1,6 @@
 # Manifest
 
-The script and data file behind every table and figure of the article (tag `v2.2-revision`).
+The script and data file behind every table and figure (tag `v2.2-revision`).
 Paths are relative to the repository root. Use the environment in
 `05_config_envs/requirements.txt` (scikit-learn 1.6.1). The validation reads its grouped
 folds from `01_data/fold_assignment.csv`, so it gives the same folds under any NumPy version.
@@ -29,7 +29,7 @@ versions. `02_scripts/chain.py` refits this chain inside each fold for validatio
 | S8, dentin training compounds below 40 GPa (full pool in the data file) | `01_data/dentin_data.csv` | `pipeline/pull_data_dentin.py` |
 | S9, force-field energies above the hull | `06_mlff_stability/stability_mlff.csv`, `06_mlff_stability/stability_mlff_long.csv` | `mlff_stability/build_hull.py`, then `analysis/fix_consensus_median.py` |
 | S10, all validation protocols | `01_data/revision_validation.csv`, `01_data/revision_metric_uncertainty.csv` | `analysis/revision_validation.py` |
-| S11, modulus scores under different folds and inputs | `01_data/revision_r2_protocols.csv`, `01_data/revision_validation.csv` | `analysis/revision_referee2.py`, `analysis/revision_validation.py` |
+| S11, modulus scores under different folds and inputs | `01_data/revision_r2_protocols.csv`, `01_data/revision_validation.csv` | `analysis/revision_protocols.py`, `analysis/revision_validation.py` |
 | S12, property targets and sources | (literature values, no data file) | |
 | S13, mixture moduli | `01_data/revision_mixture_modulus.csv`, `01_data/revision_phase_moduli.csv` | `analysis/revision_mixture_and_chemistry.py` |
 | S14, aqueous classification of the mixture phases | `01_data/revision_mixture_modulus.csv` | `analysis/revision_mixture_and_chemistry.py` |
@@ -53,13 +53,13 @@ versions. `02_scripts/chain.py` refits this chain inside each fold for validatio
 | S5, Pareto fronts and weight sweep | `01_data/revision_pareto_exact.csv`, `01_data/audit_weight_sweep_full.csv` | `analysis/revision_sweep_and_front.py` |
 | S6, prediction performance across the modulus range | `01_data/audit_oof_enamel_implant.csv`, `01_data/audit_oof_dentin.csv`, `01_data/revision_enumeration_full.csv`, `01_data/revision_validation.csv` | `figure_scripts/revision_figures.py` |
 
-Figure scripts write to `04_manuscript/revision_figures/`.
+Figure scripts write to `04_outputs/revision_figures/`.
 
 ## Rerunning the validation
 
 ```bash
 python 02_scripts/analysis/revision_validation.py   # revision_validation, _metric_uncertainty, _parity_oof, _uncertainty, _novelty, _domain
-python 02_scripts/analysis/revision_referee2.py     # revision_r2_protocols, _weight_sensitivity, _indistinguishable
+python 02_scripts/analysis/revision_protocols.py     # revision_r2_protocols, _weight_sensitivity, _indistinguishable
 python 02_scripts/analysis/revision_audit_v2.py     # audit_* files
 ```
 

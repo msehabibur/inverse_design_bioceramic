@@ -6,7 +6,7 @@ target modulus and distance to the target density -- and report the Pareto front
 If the single-objective weighted-sum design sits on/near this front, the result
 is not an artefact of the chosen weights.
 
-Outputs: data/pareto_<showcase>.csv, manuscript/figure_pareto.png
+Outputs: data/pareto_<showcase>.csv, 04_outputs/figure_pareto.png
 """
 import os
 from math import gcd
@@ -23,7 +23,7 @@ from pymoo.algorithms.moo.nsga2 import NSGA2
 from pymoo.optimize import minimize
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # noqa: make paths/features importable
 from features import make_featurizer
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 
 AMU = 1.66054
 MAX_COUNT = 6
@@ -124,5 +124,5 @@ for j, (sc, (charge, modf, volf, tE, tR)) in enumerate(SHOWCASES.items()):
     ax.legend(frameon=False, fontsize=9)
 
 fig.tight_layout()
-fig.savefig(os.path.join(MANUSCRIPT, "figure_pareto.png"), dpi=200, bbox_inches="tight")
+fig.savefig(os.path.join(OUTPUT, "figure_pareto.png"), dpi=200, bbox_inches="tight")
 print("saved -> figure_pareto.png + data/pareto_*.csv")

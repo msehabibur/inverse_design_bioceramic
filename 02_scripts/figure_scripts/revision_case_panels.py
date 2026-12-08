@@ -1,6 +1,6 @@
 """Rebuild the three case-study figures in the revision style.
 
-Panels, in the layout the manuscript already describes:
+Panels:
   (a) to (c)  parity for modulus, hardness and density, out-of-fold
   (d)         convergence, across-seed mean running best with a standard-deviation band
               and the five individual seed traces
@@ -15,7 +15,7 @@ of the run that ends highest and the fast early drop of the mean in (d), the low
 highest-modulus reachable formulas in (e) and the three top-ranked candidates in (f).
 
 Writes Figure4_enamel_panels_rev, Figure5_dentin_panels_rev and
-Figure6_implant_panels_rev into 04_manuscript/revision_figures/.
+Figure6_implant_panels_rev into 04_outputs/revision_figures/.
 """
 import os
 import sys
@@ -27,10 +27,10 @@ from matplotlib.lines import Line2D
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import figstyle as ps
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 
 ps.use()
-OUT = os.path.join(MANUSCRIPT, "revision_figures")
+OUT = os.path.join(OUTPUT, "revision_figures")
 os.makedirs(OUT, exist_ok=True)
 
 CASES = {
@@ -45,8 +45,8 @@ CASES = {
 hist = pd.read_csv(os.path.join(DATA, "revision_ga_history.csv"))
 unc = pd.read_csv(os.path.join(DATA, "revision_uncertainty.csv"))
 enum = pd.read_csv(os.path.join(DATA, "revision_enumeration_full.csv"))
-# the floor is quoted from the summary table the manuscript quotes, so the panel and
-# the text round the same number: the per-formula table stores 57.15, which %.1f
+# the floor is quoted from the summary table, so the panel and
+# the table round the same number: the per-formula table stores 57.15, which %.1f
 # prints as 57.1 while the text, from the unrounded value, says 57.2
 FLOOR = pd.read_csv(os.path.join(DATA, "revision_enumeration.csv")).set_index("pool").modulus_floor_GPa
 POOL_OF = {"enamel": "enamel", "implant": "enamel", "dentin": "dentin"}

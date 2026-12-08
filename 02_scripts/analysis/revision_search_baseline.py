@@ -1,8 +1,7 @@
 """Revision analysis R3 - is the genetic algorithm doing any work, and does the
 enumeration actually cover the space the genetic algorithm searches?
 
-Answers reviewer 3 point 3 and repairs the enumeration-scope gap reviewer 1
-point 6 points at:
+It also closes the gap between the enumeration and the decoder bounds:
 
   * random-search control. The genetic algorithm spends 5 seeds x 60 individuals
     x 25 generations = 7,500 objective evaluations. We draw the same 7,500

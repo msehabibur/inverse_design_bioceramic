@@ -19,9 +19,9 @@ mainNotes.bib
 # --- OS cruft ---
 .DS_Store
 
-# manuscript and figure files (not part of the code and data repository)
+# figure output folders (written by the figure scripts)
 03_figures/
-04_manuscript/
+04_outputs/
 
 # run artifacts / backups (not part of the package)
 01_data/_*.log

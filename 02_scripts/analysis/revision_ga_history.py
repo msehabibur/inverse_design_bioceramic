@@ -1,7 +1,6 @@
 """Re-run the search for all three case studies with the per-generation history kept.
 
-The submitted convergence panels plotted one seed, which is why the referees could not see
-the stabilisation the caption claimed. The search runs from five seeds and pools the
+A convergence plot of one seed hides how the pooled search stabilises. The search runs from five seeds and pools the
 designs, so the diagnostic has to be the across-seed curve. This records the best objective
 value at every generation for every seed, and the final population in the plane of
 predicted modulus and predicted density.

@@ -1,4 +1,4 @@
-"""Shared figure style for the bioceramics manuscript revision.
+"""Shared figure style for the bioceramics figures.
 
 Arial Narrow, very large type, compact and symmetric panel gaps, no all-caps text,
 distinguishable line styles and markers, 300 dpi, PDF + PNG output.
@@ -14,7 +14,7 @@ if FAMILY not in _have:
     FAMILY = "Nimbus Sans Narrow" if "Nimbus Sans Narrow" in _have else "DejaVu Sans"
 
 BASE = 32
-# A wide canvas scaled into a journal column renders type at roughly a quarter of
+# A wide canvas scaled into a printed column renders type at roughly a quarter of
 # its authored size: 36 pt on a 26 inch canvas prints at about 9.4 pt in a 6.9 inch
 # text block. Nothing should be authored below BASE - 8, which prints near 6.4 pt.
 MIN_OFFSET = 8

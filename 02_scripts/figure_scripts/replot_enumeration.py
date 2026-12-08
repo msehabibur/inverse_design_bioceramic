@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # noqa: make paths/features importable
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 
 plt.rcParams.update({
     "font.family": ["Arial Narrow", "Arial", "Helvetica Neue", "DejaVu Sans"],
@@ -30,5 +30,5 @@ for j, sc in enumerate(["enamel", "dentin", "implant"]):
     ax[j].set_ylabel("Count")
     ax[j].legend(frameon=False, loc="upper right")
 fig.tight_layout()
-fig.savefig(os.path.join(MANUSCRIPT, "Figure9_enumeration.png"), dpi=200, bbox_inches="tight")
+fig.savefig(os.path.join(OUTPUT, "Figure9_enumeration.png"), dpi=200, bbox_inches="tight")
 print("saved restyled Figure9_enumeration.png")

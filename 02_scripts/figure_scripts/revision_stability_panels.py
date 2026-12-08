@@ -1,13 +1,12 @@
 """Figure 5, the five-model MLFF stability screen, in the revision figure style.
 
 Same four panels and the same numbers as 02_scripts/mlff_stability/
-figure7_mlff_stability.py, which drew the submitted version: the case colours now
+figure7_mlff_stability.py, which drew the first version: the case colours now
 match every other figure (dentin was orange there and red everywhere else), the
-scatter is opaque, panel titles give way to the (a) to (d) tags the caption
-already describes, and the threshold is named in the legend instead of printed
+scatter is opaque, panel titles give way to (a) to (d) tags, and the threshold is named in the legend instead of printed
 across the bars.
 
-Writes Figure7_mlff_stability_rev.{pdf,png} into 04_manuscript/revision_figures/.
+Writes Figure7_mlff_stability_rev.{pdf,png} into 04_outputs/revision_figures/.
 """
 import os
 import sys
@@ -21,17 +20,17 @@ from matplotlib.patches import Patch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import figstyle as ps
-from paths import DATA, MANUSCRIPT, ROOT
+from paths import DATA, OUTPUT, ROOT
 
 ps.use()
-OUT = os.path.join(MANUSCRIPT, "revision_figures")
+OUT = os.path.join(OUTPUT, "revision_figures")
 os.makedirs(OUT, exist_ok=True)
 S = os.path.join(ROOT, "06_mlff_stability")
 ORDER = ["enamel", "dentin", "implant"]
 MODELS = ["chgnet", "m3gnet", "mace", "mattersim", "omni"]
 MLAB = {"chgnet": "CHGNet", "m3gnet": "M3GNet", "mace": "MACE",
         "mattersim": "MatterSim", "omni": "SevenNet"}
-LOW, HIGH = -0.05, 2.5          # the window the submitted figure applied
+LOW, HIGH = -0.05, 2.5          # the window the first figure applied
 THRESH = 0.05
 
 df = pd.read_csv(os.path.join(S, "stability_mlff.csv"))

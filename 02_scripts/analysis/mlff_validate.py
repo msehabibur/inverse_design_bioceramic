@@ -6,7 +6,7 @@ DFT moduli already in mp_data -- a parity that validates the MLFF as an
 independent, structure-aware modulus estimator. Begins with an MgO sanity check.
 
 Reads:  data/mlff_sample_structures.json   (prefetched on the login node)
-Writes: data/mlff_parity.csv, manuscript/figure_mlff.png
+Writes: data/mlff_parity.csv, 04_outputs/figure_mlff.png
 """
 import os, json, warnings
 warnings.filterwarnings("ignore")
@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pymatgen.core import Structure, Lattice
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # noqa: make paths/features importable
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 
 
 def build_calc():
@@ -80,7 +80,7 @@ if len(out):
     ax.set_ylabel("CHGNet structure-aware modulus (GPa)")
     ax.set_title(f"MLFF vs DFT modulus  (R$^2$={r:.2f}, MAE={mae:.0f} GPa, N={len(out)})", loc="left")
     fig.tight_layout()
-    fig.savefig(os.path.join(MANUSCRIPT, "figure_mlff.png"), dpi=200, bbox_inches="tight")
+    fig.savefig(os.path.join(OUTPUT, "figure_mlff.png"), dpi=200, bbox_inches="tight")
     print(f"\nMLFF vs DFT: R2={r:.2f}, MAE={mae:.0f} GPa over N={len(out)}")
     print("saved -> figure_mlff.png + data/mlff_parity.csv")
 else:

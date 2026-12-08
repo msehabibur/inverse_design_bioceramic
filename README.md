@@ -1,6 +1,6 @@
 # Inverse design of bioceramics by machine learning
 
-Code and data for the article. Gradient-boosting and random-forest models trained on 1,721
+Code and data. Gradient-boosting and random-forest models trained on 1,721
 oxygen-bearing Materials Project compounds predict Young's modulus, hardness and volume per
 atom, and a genetic algorithm uses them to search oxide formulas for enamel, dentin and
 Ti-6Al-4V implant targets. The workflow also runs in the browser at
@@ -49,7 +49,7 @@ python 02_scripts/pipeline/inverse_ga_implant.py   # implant
 python 02_scripts/pipeline/train_dentin.py         # dentin models
 python 02_scripts/pipeline/inverse_ga_dentin.py    # dentin
 python 02_scripts/analysis/revision_validation.py  # grouped validation and intervals
-python 02_scripts/analysis/revision_referee2.py
+python 02_scripts/analysis/revision_protocols.py
 python 02_scripts/analysis/revision_audit_v2.py    # nested and low-modulus coverage
 ```
 
@@ -79,4 +79,4 @@ published under that name is a later retraining.
 
 ## License
 
-MIT. If you use the code or data, please cite the article (see `CITATION.cff`).
+MIT. If you use the code or data, please cite it (see `CITATION.cff`).

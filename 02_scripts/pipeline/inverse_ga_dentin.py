@@ -88,7 +88,7 @@ def score_batch(comps):
     fit = (W_E * np.abs(E - TARGET_E) / TARGET_E
            + W_H * np.abs(H - TARGET_H) / TARGET_H
            + W_RHO * np.abs(rho - TARGET_RHO) / TARGET_RHO)
-    # bone-mineral constraint (reviewer #9): require Ca and (P or Si); penalise others
+    # bone-mineral constraint: require Ca and (P or Si); penalise others
     _dd = [c.get_el_amt_dict() for c in comps]
     fit = fit + np.array([0.0 if ('Ca' in d and ('P' in d or 'Si' in d)) else 5.0 for d in _dd])
     return fit, E, H, rho

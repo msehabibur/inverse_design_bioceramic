@@ -1,5 +1,5 @@
 """
-Figure 6 of the first manuscript: MP convex-hull stability check across all three GA
+First-version figure: MP convex-hull stability check across all three GA
 showcases (enamel, dentin, implant interface).
 
 The figure has 2 rows x 3 columns matching the visual rhythm of figures 3-5:
@@ -47,7 +47,7 @@ plt.rcParams.update({
 })
 
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # noqa: make paths/features importable
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 
 BLUE   = "#1A6090"
 ORANGE = "#D97F33"
@@ -155,6 +155,6 @@ ax.set_ylabel("Distinct phases in decomposition\n(mean across 15 candidates)")
 ax.set_title("(f)  Decomposition diversity", loc="left")
 
 fig.tight_layout(pad=1.4, h_pad=2.4, w_pad=1.6)
-out = os.path.join(MANUSCRIPT, "Figure7_stability_panels.png")
+out = os.path.join(OUTPUT, "Figure7_stability_panels.png")
 fig.savefig(out, dpi=220)
 print(f"\nsaved -> {out}")

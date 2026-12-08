@@ -1,7 +1,7 @@
 """Revision analysis R4 - how converged the structure sampling is, and how the
 surrogate performs on compounds it never saw.
 
-Part A answers reviewer 1 point 3. From the stored per-trial relaxation energies we
+Part A. From the stored per-trial relaxation energies we
 report, per composition and per force field: how many of the eight trial structures
 returned an energy, how many reached the force convergence criterion, the spread of
 relaxed energy across trials, and the gap between the best and second-best trial. We
@@ -9,7 +9,7 @@ then compare the energy improvement a hypothetical better structure would need i
 order to reach the hull against the spread the sampling actually shows, which is the
 quantity that decides whether the verdict is safe against undersampling.
 
-Part B answers reviewer 3 points 5 and the principal comment. We assemble an external
+Part B. We assemble an external
 held-out set of Materials Project oxides that carry an elastic tensor and are absent
 from the training pool by both material identifier and reduced formula, predict their
 Young's modulus with the shipped models through the complete design-time chain, and

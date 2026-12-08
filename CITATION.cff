@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or data, please cite the accompanying manuscript."
+message: "If you use this software or data, please cite it as below."
 title: "Inverse Design of Bioceramics by Machine Learning"
 authors:
   - family-names: "Hoque Nowrin"

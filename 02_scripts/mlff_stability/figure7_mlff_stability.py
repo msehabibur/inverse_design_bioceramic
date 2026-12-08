@@ -18,7 +18,7 @@ from paths import ROOT
 BASE = ROOT + "/"
 S = BASE + "06_mlff_stability/"
 DATA = BASE + "01_data/"
-MAN = BASE + "04_manuscript/"
+MAN = BASE + "04_outputs/"
 COL = {"enamel": "#1A6090", "dentin": "#D97F33", "implant": "#2E7D5A"}
 LAB = {"enamel": "Enamel", "dentin": "Dentin", "implant": "Implant"}
 MODELS = ["chgnet", "m3gnet", "mace", "mattersim", "omni"]

@@ -7,7 +7,7 @@ formula, and scored with that case's models. The script reports the
 predicted-modulus distribution and its minimum relative to the target. The
 exact set of formulas the decoder can emit is built by revision_decoder_image.py.
 
-Outputs: data/enumeration_modulus.csv, manuscript/Figure9_enumeration.png
+Outputs: data/enumeration_modulus.csv, 04_outputs/Figure9_enumeration.png
 """
 import os
 from math import gcd
@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 from pymatgen.core import Composition
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # noqa: make paths/features importable
 from features import make_featurizer
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 
 AMU = 1.66054
 MAXC = 4          # max count per cation
@@ -127,5 +127,5 @@ for j, (sc, n, floor, target, nreach) in enumerate(summary):
     ax.set_ylabel("Count")
     ax.legend(frameon=False)
 fig.tight_layout()
-fig.savefig(os.path.join(MANUSCRIPT, "Figure9_enumeration.png"), dpi=200, bbox_inches="tight")
+fig.savefig(os.path.join(OUTPUT, "Figure9_enumeration.png"), dpi=200, bbox_inches="tight")
 print("saved -> Figure9_enumeration.png + data/enumeration_modulus.csv")

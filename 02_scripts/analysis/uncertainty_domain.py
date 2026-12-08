@@ -10,7 +10,7 @@ dentin -> model_modulus_dentin on the 531-oxide biocompatible pool).
 2. Applicability domain: distance of each designed candidate to its training
    set in standardised composition-feature space.
 
-Outputs: data/uncertainty_intervals.csv, manuscript/Figure8_uncertainty.png
+Outputs: data/uncertainty_intervals.csv, 04_outputs/Figure8_uncertainty.png
 """
 import os
 import numpy as np
@@ -26,7 +26,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import NearestNeighbors
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # noqa: make paths/features importable
 from features import make_featurizer
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 
 AMU = 1.66054
 COVERAGE = 0.90
@@ -77,7 +77,7 @@ def score(cands_csv, target, B):
     d = featurize(pd.DataFrame({"formula": [c.reduced_formula for c in comps]}))
     cf = B["comp_feats"]
     d[cf] = d[cf].fillna(B["mean_feats"])
-    # use the GA's own saved prediction so S6 matches Tables I/S1 exactly (reviewer fix)
+    # use the GA's own saved prediction so S6 matches Tables I/S1 exactly
     E = src["pred_modulus_GPa"].values
     dd, _ = B["nn"].kneighbors(B["scaler"].transform(d[cf].values))
     ad = dd.mean(axis=1)
@@ -133,5 +133,5 @@ for j, (sc, _, target, _) in enumerate(JOBS):
     ax[j].set_xlabel("Candidate (ranked)"); ax[j].set_ylabel("Predicted Young's modulus (GPa)")
     ax[j].legend(frameon=False)
 fig.tight_layout()
-fig.savefig(os.path.join(MANUSCRIPT, "Figure8_uncertainty.png"), dpi=200, bbox_inches="tight")
+fig.savefig(os.path.join(OUTPUT, "Figure8_uncertainty.png"), dpi=200, bbox_inches="tight")
 print("saved -> Figure8_uncertainty.png + uncertainty_intervals.csv")

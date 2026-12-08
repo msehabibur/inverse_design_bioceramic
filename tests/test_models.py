@@ -1,4 +1,4 @@
-"""The released models reproduce the published candidate tables exactly."""
+"""The released models reproduce the released candidate tables exactly."""
 import pytest
 from pymatgen.core import Composition
 

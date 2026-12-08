@@ -1,10 +1,10 @@
 """Redraw two author-supplied schematics with the revised claims.
 
 The originals are raster images with no source file, and two statements inside
-them survived the revision: the graphical abstract says one surrogate is trained
+them survived the revision: the summary graphic says one surrogate is trained
 once, and the design-target figure calls the dentin target unreachable by any
 single-phase oxide.
-Captions cannot fix text that is inside a picture, so the pictures are redrawn
+Text inside a picture cannot be edited, so the pictures are redrawn
 here, plainly, in the style of the rest of the figures: no icons, no colour
 coding beyond the case colours, sentence case throughout.
 
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figstyle as ps
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(
-    os.path.dirname(os.path.abspath(__file__)))), "04_manuscript", "revision_figures")
+    os.path.dirname(os.path.abspath(__file__)))), "04_outputs", "revision_figures")
 os.makedirs(OUT, exist_ok=True)
 
 import pandas as pd
@@ -109,8 +109,8 @@ def _cards(fig, xs, w, top, bottoms, colours, pad=0.030):
     return low
 
 
-# ------------------------------------------------------------------ graphical abstract
-def graphical_abstract():
+# ------------------------------------------------------------------ summary graphic
+def summary_graphic():
     fig = plt.figure(figsize=(13.0, 8.2))
     head = Flow(fig, 0.985)
     head.text(0.5, "Inverse design of bioceramics by machine learning", 31, weight="bold")
@@ -155,7 +155,7 @@ def graphical_abstract():
     Flow(fig, low - 0.030).text(
         0.5, "Outputs are hypothetical oxide compositions requiring biological testing",
         18, colour="#555555")
-    _save(fig, "graphical_abstract_rev")
+    _save(fig, "summary_graphic_rev")
 
 
 # ------------------------------------------------------------------ design targets
@@ -230,6 +230,6 @@ if __name__ == "__main__":
                          # by hand or every subscript renders in DejaVu.
                          **{k: v for k, v in ps.RC.items()
                             if k.startswith("mathtext.")}})
-    graphical_abstract()
+    summary_graphic()
     design_targets()
     print("REVISION_SCHEMATICS_DONE", flush=True)

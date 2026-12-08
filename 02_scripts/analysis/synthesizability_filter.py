@@ -12,8 +12,8 @@ that, for every shortlisted candidate, the reported formula is:
       small cell; a candidate that needs a very large cell is better read as a
       glass / glass-ceramic).
 
-It reports the formula-unit size per candidate so the manuscript can state the
-range explicitly rather than asserting synthesizability.
+It reports the formula-unit size per candidate so the
+range can be stated explicitly rather than asserting synthesizability.
 
 Output: data/synthesizable_candidates.csv
 """

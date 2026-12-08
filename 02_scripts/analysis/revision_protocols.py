@@ -1,9 +1,9 @@
-"""Revision analysis R5, for the second referee.
+"""Revision analysis R5: validation protocols, metric uncertainty and weights.
 
 Four things this computes.
 
-1. Where each published coefficient of determination comes from. The 0.74 in the abstract
-   and the 0.81 in the Supporting Information both use database structural descriptors.
+1. Where each published coefficient of determination comes from. The 0.74 and the 0.81
+   both use database structural descriptors.
    They differ in the protocol: 0.74 is the mean of five unshuffled fold scores, 0.81 is a
    single score on pooled out-of-fold predictions with shuffled folds. We reproduce both
    under their own protocol and also report each in linear units, since the modulus is
@@ -71,9 +71,9 @@ for pool, fname in (("enamel_implant", "mp_data.csv"), ("dentin", "dentin_data.c
     y = np.log10(df["youngs_modulus_GPa"].values)
     X = df[full]
 
-    # the abstract protocol: mean of five unshuffled fold scores, as in train.py
+    # the first protocol: mean of five unshuffled fold scores, as in train.py
     unshuf = cross_val_score(gbr(), X, y, cv=NFOLD, scoring="r2")
-    # the Supporting Information protocol: one score on pooled shuffled out-of-fold
+    # the second protocol: one score on pooled shuffled out-of-fold
     kf = KFold(NFOLD, shuffle=True, random_state=SEED)
     oof = cross_val_predict(gbr(), X, y, cv=kf)
     shuf_folds = cross_val_score(gbr(), X, y, cv=kf, scoring="r2")
@@ -167,4 +167,4 @@ for case, (tE, tR) in TARGETS.items():
 pd.DataFrame(irows).to_csv(os.path.join(DATA, "revision_indistinguishable.csv"),
                            index=False)
 print("wrote 01_data/revision_indistinguishable.csv", flush=True)
-print("\nREVISION_REFEREE2_DONE", flush=True)
+print("\nREVISION_PROTOCOLS_DONE", flush=True)

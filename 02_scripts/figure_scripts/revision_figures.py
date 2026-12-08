@@ -1,4 +1,4 @@
-"""Revision figures, in the manuscript figure style (Arial Narrow, large type,
+"""Revision figures, in the shared figure style (Arial Narrow, large type,
 compact symmetric panels, distinguishable line styles, error bars).
 
   FigureR1  split-protocol validation of the chained surrogate
@@ -18,10 +18,10 @@ from matplotlib.lines import Line2D
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import figstyle as ps
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 
 ps.use()
-OUT = os.path.join(MANUSCRIPT, "revision_figures")
+OUT = os.path.join(OUTPUT, "revision_figures")
 os.makedirs(OUT, exist_ok=True)
 TARGET = {"enamel": 85.0, "dentin": 20.0, "implant": 110.0}
 SPLIT_LABEL = {"random": "random folds",
@@ -32,7 +32,7 @@ SPLIT_LABEL = {"random": "random folds",
 def group_names(fig, ax, xs, pools, pool_name, per):
     """Pool names under the upright tick labels, a fixed number of points below the
     tallest of them, so they read as the group label of their own panel and not
-    as a caption of the panel underneath."""
+    as a label of the panel underneath."""
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     h = max(t.get_window_extent(r).height for t in ax.get_xticklabels() if t.get_text())

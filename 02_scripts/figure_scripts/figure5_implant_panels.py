@@ -1,5 +1,5 @@
 """
-Figure 5 of the first manuscript: 6-panel summary of the IMPLANT-INTERFACE showcase
+First-version figure: 6-panel summary of the IMPLANT-INTERFACE showcase
 arranged as 2 rows x 3 columns.  Targets the mechanical fingerprint of the
 Ti-6Al-4V dental implant alloy (E=110 GPa, H=3.5 GPa, rho=4.4 g/cm^3).
 
@@ -49,7 +49,7 @@ from sklearn.metrics import r2_score, mean_absolute_error
 from pymatgen.core import Composition
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # noqa: make paths/features importable
 from features import make_featurizer
-from paths import DATA, MANUSCRIPT
+from paths import DATA, OUTPUT
 from pymoo.core.problem import Problem
 from pymoo.algorithms.soo.nonconvex.ga import GA
 from pymoo.optimize import minimize
@@ -290,6 +290,6 @@ plt.setp(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
 
 
 fig.tight_layout(pad=0.6, h_pad=1.0, w_pad=0.8)
-out = os.path.join(MANUSCRIPT, "Figure6_implant_panels.png")
+out = os.path.join(OUTPUT, "Figure6_implant_panels.png")
 fig.savefig(out, dpi=220)
 print(f"\nsaved -> {out}")
