@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverse design of bioceramics by machine learning</title>
+<meta name="description" content="Machine-learning models predict Young's modulus, hardness and volume per atom of oxide bioceramics from composition, and a genetic algorithm searches formulas for enamel, dentin and Ti-6Al-4V implant targets. Code, data and trained models.">
+<link rel="canonical" href="https://msehabibur.github.io/inverse_design_bioceramic/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inverse design of bioceramics by machine learning">
+<meta property="og:description" content="Models trained on 1,721 Materials Project compounds and a genetic algorithm that searches oxide formulas for enamel, dentin and implant targets.">
+<meta property="og:url" content="https://msehabibur.github.io/inverse_design_bioceramic/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Inverse design of bioceramics by machine learning","description":"Code, data and trained models for the inverse design of oxide bioceramics. Gradient-boosting and random-forest models trained on 1,721 oxygen-bearing Materials Project compounds predict Young's modulus, hardness and volume per atom, and a genetic algorithm uses them to search oxide formulas for enamel, dentin and Ti-6Al-4V implant targets.","url":"https://msehabibur.github.io/inverse_design_bioceramic/","sameAs":["https://github.com/msehabibur/inverse_design_bioceramic","https://material-hub.github.io/bioceramics/"],"keywords":["bioceramics","inverse design","materials informatics","machine learning","genetic algorithm","dental materials","Young's modulus","hardness","enamel","dentin","implants","Materials Project"],"creator":[{"@type":"Person","name":"Jwearia Hoque Nowrin"},{"@type":"Person","name":"Saifuddin Zafar"},{"@type":"Person","name":"Md Habibur Rahman"}],"license":{"@type":"CreativeWork","name":"MIT License","url":"https://github.com/msehabibur/inverse_design_bioceramic/blob/main/LICENSE"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/zip","contentUrl":"https://github.com/msehabibur/inverse_design_bioceramic/archive/refs/heads/main.zip"}],"isAccessibleForFree":true}</script>
+<style>
+:root { --ink: #1a1a1a; --soft: #595959; --line: #dcdcdc; --link: #1f77b4; --tint: #f6f7f9; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: "Arial Narrow", Arial, Helvetica, sans-serif; font-size: 19px; line-height: 1.55; }
+main { max-width: 940px; margin: 0 auto; padding: 48px 24px 64px; }
+h1 { font-size: 40px; line-height: 1.2; font-weight: 400; margin: 0 0 14px; text-align: center; }
+h2 { font-size: 27px; font-weight: 400; margin: 46px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+p { margin: 0 0 14px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.lead { margin-top: 26px; font-size: 20px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px 0 30px; }
+.links a { border: 1px solid var(--link); border-radius: 6px; padding: 8px 18px; font-size: 19px; }
+.links a:hover { background: var(--link); color: #fff; text-decoration: none; }
+ul { margin: 0 0 14px; padding-left: 26px; }
+li { margin-bottom: 6px; }
+pre { background: var(--tint); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-family: Menlo, Consolas, "Courier New", monospace; font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
+code { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 0.86em; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+figure { margin: 18px 0 8px; text-align: center; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.parts { text-align: center; font-size: 17px; margin: 0 0 10px; }
+.parts a { margin: 0 8px; white-space: nowrap; }
+.caption { font-size: 17px; color: var(--soft); }
+footer { margin-top: 54px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--soft); font-size: 16px; text-align: center; }
+@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 30px; } h2 { font-size: 23px; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Inverse design of bioceramics by machine learning</h1>
+
+<p class="lead">Code and data. Gradient-boosting and random-forest models trained on 1,721 oxygen-bearing Materials Project compounds predict Young's modulus, hardness and volume per atom, and a genetic algorithm uses them to search oxide formulas for enamel, dentin and Ti-6Al-4V implant targets. The workflow also runs in the browser.</p>
+
+<p class="links">
+<a href="https://material-hub.github.io/bioceramics/">Open the web app</a>
+<a href="https://github.com/msehabibur/inverse_design_bioceramic">Code on GitHub</a>
+<a href="https://github.com/msehabibur/inverse_design_bioceramic/archive/refs/heads/main.zip">Download code and data</a>
+</p>
+
+<figure><img src="animation.gif" alt="Six panels: training data, held-out modulus, genetic-algorithm search, candidates with intervals, lowest dentin formulas, soluble volume of the dentin mixtures"></figure>
+<p class="parts">
+<a href="parts/a_data.gif">a Data</a>
+<a href="parts/b_model.gif">b Model</a>
+<a href="parts/c_search.gif">c Search</a>
+<a href="parts/d_candidates.gif">d Candidates</a>
+<a href="parts/e_dentin_floor.gif">e Dentin floor</a>
+<a href="parts/f_mixtures.gif">f Mixtures</a>
+</p>
+<p class="caption">(a) The 1,721 oxygen-bearing Materials Project compounds, the 531 of the dentin pool and the three targets. (b) Out-of-fold modulus with chemical-system folds and predicted density and volume per atom: mean absolute error 38.5 GPa, and 49.7 GPa for the dentin model. (c) Running best objective of five enamel seeds, with the last improvement at generation 12. (d) Predicted modulus and 90% interval of the 15 candidates of each target. (e) The 50 lowest of the 17,798 reachable dentin formulas; the lowest is 39.6 GPa, and only the first two intervals include 20 GPa. (f) Potentially soluble volume fraction of the competing-phase mixture of each dentin candidate, median 0.80.</p>
+
+<h2 id="numbers">Main numbers</h2>
+<ul>
+<li>Modulus error under cross-validation grouped by chemical system, with the structural inputs predicted as in the search: 38.5 GPa for the enamel and implant model and 49.7 GPa for the dentin model.</li>
+<li>Lowest objective values: 0.09 for enamel, 0.80 for dentin and 0.01 for the implant target. A random search with the same budget did better in 2 of 10 campaigns for enamel, by a very small margin in all 10 for the implant target, and in none for dentin.</li>
+<li>The phase mixtures listed for each candidate are the competing phases on each force field's hull, and their moduli are mixing-model estimates.</li>
+</ul>
+
+<h2 id="run">Run</h2>
+<pre>python3.11 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r 05_config_envs/requirements.txt
+
+python 02_scripts/pipeline/train.py                # enamel and implant models
+python 02_scripts/pipeline/inverse_ga.py           # enamel
+python 02_scripts/pipeline/inverse_ga_implant.py   # implant
+python 02_scripts/pipeline/train_dentin.py         # dentin models
+python 02_scripts/pipeline/inverse_ga_dentin.py    # dentin
+python 02_scripts/analysis/revision_validation.py  # grouped validation and intervals
+python 02_scripts/analysis/revision_protocols.py
+python 02_scripts/analysis/revision_audit_v2.py    # nested and low-modulus coverage</pre>
+<p>Scripts find the repository root through <code>02_scripts/paths.py</code>. Scripts that query the Materials Project read an API key from <code>01_data/mp_key.txt</code>, which you add yourself. <code>MANIFEST.md</code> names the script and data file behind every table and figure.</p>
+
+<h2 id="tests">Tests</h2>
+<pre>pip install -r 05_config_envs/requirements-dev.txt
+pytest</pre>
+<p>The tests check the training tables, the formula decoder, that the released models reproduce the candidate tables, and the numbers above. GitHub Actions runs them on every push.</p>
+
+<h2 id="checkpoints">Force-field checkpoints</h2>
+<p>CHGNet v0.3.0, MACE-MP medium MPA-0, MatterSim v1.0.0-5M, SevenNet <code>SevenNetCalculator("7net-omni-i12", modal="mpa")</code>, and M3GNet <code>materialyze/M3GNet-PES-MatPES-PBE-2025.2</code> at Hugging Face revision <code>8414b23e68b173d6e36271e4366ee3717364051c</code> (matgl 3.0.5, <code>PESCalculator(..., stress_unit="eV/A3")</code>). Pin this M3GNet revision, since the model now published under that name is a later retraining.</p>
+
+<h2 id="licence">Licence</h2>
+<p>MIT. If you use the code or data, please cite it (see <a href="https://github.com/msehabibur/inverse_design_bioceramic/blob/main/CITATION.cff"><code>CITATION.cff</code></a>).</p>
+
+<footer>
+<a href="https://material-hub.github.io/bioceramics/">Web app</a> &nbsp;|&nbsp;
+<a href="https://github.com/msehabibur/inverse_design_bioceramic">GitHub</a>
+</footer>
+
+</main>
+</body>
+</html>

@@ -7,6 +7,11 @@ Ti-6Al-4V implant targets. The workflow also runs in the browser at
 https://material-hub.github.io/bioceramics.
 
 <p align="center">
+<a href="https://material-hub.github.io/bioceramics"><b>Open the web app</b></a> &nbsp;|&nbsp;
+<a href="https://msehabibur.github.io/inverse_design_bioceramic/"><b>Project page</b></a>
+</p>
+
+<p align="center">
   <a href="docs/parts/a_data.gif"><b>a Data</b></a> &nbsp;|&nbsp;
   <a href="docs/parts/b_model.gif"><b>b Model</b></a> &nbsp;|&nbsp;
   <a href="docs/parts/c_search.gif"><b>c Search</b></a> &nbsp;|&nbsp;
